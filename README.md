@@ -27,3 +27,10 @@ Roles
 5,Follow learning plans.
 6,Take course quizzes.
 7,View quiz scores and progress.
+
+main functionalities 
+1. User Authentication: Allows admins, teachers, and students to log in using predefined demo accounts.
+2. User Management: Allows the admin to view and manage sample student and teacher accounts.
+3. Course Management: Allows teachers to create, edit, delete, and display courses using JavaScript.
+4. Learning Material Management: Allows teachers to add learning materials such as PDF files, notes, and video links for students.
+5. Course Enrollment: Allows students to browse available courses and enroll in their preferred courses.
