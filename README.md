@@ -34,3 +34,8 @@ main functionalities
 3. Course Management: Allows teachers to create, edit, delete, and display courses using JavaScript.
 4. Learning Material Management: Allows teachers to add learning materials such as PDF files, notes, and video links for students.
 5. Course Enrollment: Allows students to browse available courses and enroll in their preferred courses.
+6. Learning Plan Management: Allows teachers to organize course lessons and create structured learning plans for students.
+7. Quiz Management: Allows teachers to prepare quizzes by adding questions and multiple-choice answers.
+8. Quiz Assessment: Allows students to take quizzes, submit answers, and receive automatically calculated scores.
+9. Progress Tracking: Allows students to view their completed lessons, enrolled courses, and quiz results.
+10. Dashboard Management: Provides separate dashboards for admins, teachers, and students to access their respective features.
