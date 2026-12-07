@@ -1,14 +1,67 @@
-<section id="monitor" class="dashboard-section">
-            <h2>Website Monitoring</h2>
-            <div class="feature-card">
-                <h3>Platform Activities</h3>
-                <p>Monitor course uploads, user registrations,
-                   enrollments and other website activities.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="page">
+        <div id="header">
+            <h2>Teacher Dashboard</h2>
+            <a href="login.html" class="btn-link">Logout</a>
+        </div>
+        
+        <div id="nav">
+            <strong>Navigation:</strong> Courses | Materials | Learning Plan | Quizzes
+        </div>
+
+        <div class="main-container">
+            <div id="content">
+                <h3>Course & Content Management</h3>
+
+            
+                <div class="grid-layout">
+                    <!-- 3. Course Management -->
+                    <div class="card-box">
+                        <h4>Create Course</h4>
+                        <input type="text" placeholder="Course Name">
+                        <button style="margin-top: 10px;">Create</button>
+                    </div>
+
+                    <!-- 4. Learning Material Management -->
+                    <div class="card-box">
+                        <h4>Add Materials</h4>
+                        <input type="text" placeholder="PDF or Video Link">
+                        <button style="margin-top: 10px;">Upload</button>
+                    </div>
+
+                    <!-- 6. Learning Plan Management -->
+                    <div class="card-box">
+                        <h4>Learning Plan</h4>
+                        <input type="text" placeholder="Lesson Title">
+                        <button style="margin-top: 10px;">Add Lesson</button>
+                    </div>
+                </div>
+
+                <!-- 7. Quiz Management -->
+                <div class="card-box">
+                    <h4>Create Quiz</h4>
+                    <input type="text" placeholder="Question" style="width: 100%;">
+                    <input type="text" placeholder="Option A" style="width: 49%; margin-top: 5px;">
+                    <input type="text" placeholder="Option B" style="width: 49%; margin-top: 5px;">
+                    <button style="margin-top: 10px;">Save Question</button>
+                </div>
             </div>
-        </section>
 
-    </main>
-</div>
+            <div id="sidebar">
+                <h3>Quick Stats</h3>
+                <p>My Students: 25</p>
+                <p>Active Quizzes: 1</p>
+            </div>
+        </div>
 
+        <div id="footer">E-Learning System © 2026</div>
+    </div>
 </body>
 </html>

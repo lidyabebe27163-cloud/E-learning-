@@ -1,5 +1,147 @@
-body{
+
+* {
+    box-sizing: border-box;
+}
+
+body {
     font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
+    margin: 20px;
+    background-color: #f4f4f4;
+}
+
+
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.login-card {
+    background-color: white;
+    padding: 30px;
+    border: 2px solid #555;
+    border-radius: 8px;
+    width: 350px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #999;
+    border-radius: 4px;
+}
+
+
+button, .btn-link {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    text-align: center;
+}
+
+button:hover, .btn-link:hover {
+    background-color: #2980b9;
+}
+
+.full-width-btn {
+    width: 100%;
+    font-size: 16px;
+    margin-bottom: 10px;
+#page {
+    border: 2px solid #555;
+    padding: 15px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+}
+
+#header {
+    border: 2px solid #555;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #e2e8f0;
+}
+
+#nav {
+    background-color: lightblue;
+    border: 2px dashed #999;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.main-container {
+    background-color: lightcyan;
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+#content {
+    background-color: lightpink;
+    flex: 3; /* Flexbox layout */
+    border: 2px solid #555;
+    padding: 15px;
+}
+
+#sidebar {
+    background-color: lightslategray;
+    flex: 1; /* Flexbox layout */
+    border: 2px solid #555;
+    padding: 15px;
+    color: white;
+}
+
+#footer {
+    border: 2px solid #555;
+    padding: 15px;
+    background-color: lightgrey;
+    text-align: center;
+}
+
+/
+.card-box {
+    background-color: white;
+    border: 2px solid #555;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    text-align: left;
+    margin-top: 10px;
+    border-collapse: collapse;
+}
+
+th, td {
+    border-bottom: 1px solid #999;
+    padding: 8px;
 }
