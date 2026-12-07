@@ -1,3 +1,4 @@
+<<<<<<< HEAD:admin.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -387,3 +388,135 @@
 
 </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>E-Learn<span>.</span></h2>
+        <h4>ADMIN PANEL</h4>
+
+        <a href="#overview">Dashboard</a>
+        <a href="#users">User Management</a>
+        <a href="#admin-courses">Course Management</a>
+        <a href="#monitor">Website Monitoring</a>
+        <a href="index.html">Logout</a>
+    </aside>
+
+    <main class="dashboard-content">
+
+        <div class="dashboard-header">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Welcome, Administrator!</p>
+            </div>
+            <span class="profile">Admin</span>
+        </div>
+
+        <section id="overview">
+            <h2>Platform Overview</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>120</h3>
+                    <p>Total Students</p>
+                </div>
+                <div class="stat-card">
+                    <h3>15</h3>
+                    <p>Total Teachers</p>
+                </div>
+                <div class="stat-card">
+                    <h3>25</h3>
+                    <p>Total Courses</p>
+                </div>
+                <div class="stat-card">
+                    <h3>18</h3>
+                    <p>Active Courses</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="users" class="dashboard-section">
+            <h2>User Management</h2>
+            <p>View and manage student and teacher accounts.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td>01</td>
+                        <td>Abel</td>
+                        <td>abel@example.com</td>
+                        <td>Student</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>02</td>
+                        <td>Hana</td>
+                        <td>hana@example.com</td>
+                        <td>Teacher</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>03</td>
+                        <td>Meron</td>
+                        <td>meron@example.com</td>
+                        <td>Student</td>
+                        <td>Active</td>
+                    </tr>
+                </table>
+            </div>
+
+            <button class="btn">Add User</button>
+            <button class="btn secondary-btn">Edit User</button>
+            <button class="btn danger-btn">Delete User</button>
+        </section>
+
+        <section id="admin-courses" class="dashboard-section">
+            <h2>Course Management</h2>
+            <p>Review and manage courses uploaded by teachers.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <tr>
+                        <th>Course</th>
+                        <th>Teacher</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    <tr>
+                        <td>Web Development</td>
+                        <td>Hana</td>
+                        <td>Pending</td>
+                        <td><button class="small-btn">Approve</button></td>
+                    </tr>
+                    <tr>
+                        <td>Programming</td>
+                        <td>Abel</td>
+                        <td>Approved</td>
+                        <td><button class="small-btn">View</button></td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+        
+
+
+        
+    
+            
+>>>>>>> ab512ca7adc6d9b8b67be877d4e44c1350f334c3:index.html

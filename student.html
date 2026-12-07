@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="page">
+        <div id="header">
+            <h2> Student Dashboard</h2>
+            <a href="login.html" class="btn-link">Logout</a>
+        </div>
+        
+        <div id="nav">
+            <strong>Navigation:</strong> Enroll | Progress | Take Quiz
+        </div>
+
+        <div class="main-container">
+            <div id="content">
+                <h3>My Learning</h3>
+                
+                <div class="grid-layout">
+                    <!-- 5. Course Enrollment -->
+                    <div class="card-box">
+                        <h4>Available Courses</h4>
+                        <p>HTML Basics <button>Enroll</button></p>
+                        <p>CSS Layouts <button>Enroll</button></p>
+                    </div>
+
+                    <!-- 9. Progress Tracking -->
+                    <div class="card-box">
+                        <h4>Progress</h4>
+                        <p>Completed: 50%</p>
+                        <div style="border: 1px solid #555; height: 20px; width: 100%;">
+                            <div style="background: lightgreen; height: 100%; width: 50%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Quiz Assessment -->
+                <div class="card-box">
+                    <h4>Take Quiz</h4>
+                    <p><strong>Q1: What does HTML stand for?</strong></p>
+                    <input type="radio" name="q1"> Hyper Text Markup Language <br>
+                    <input type="radio" name="q1"> Home Tool Markup Language <br>
+                    <button style="margin-top: 10px;">Submit Answer</button>
+                </div>
+            </div>
+
+            <div id="sidebar">
+                <h3>Announcements</h3>
+                <p>Welcome back! Don't forget to complete your quiz.</p>
+            </div>
+        </div>
+
+        <div id="footer">E-Learning System © 2026</div>
+    </div>
+</body>
+</html>
