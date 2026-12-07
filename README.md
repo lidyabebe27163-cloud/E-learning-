@@ -11,6 +11,7 @@ Roles
 5,Approve or manage uploaded courses.
 B,Teacher
 Teachers are responsible for creating and managing educational content.
+
 Roles
 1,Create and upload courses.
 2,Add learning materials (PDFs, videos, notes).
