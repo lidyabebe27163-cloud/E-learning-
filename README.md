@@ -1,9 +1,9 @@
 # E-learning-
 Our E-Learning website is a platform that helps students learn online and access different courses in one place.
 System actors
-A,Admin 
+ A,Admin 
 The admin has full control over the platform.
-Roles
+  Roles
 1,Manage student and teacher accounts.
 2,Add, update, and delete users.
 3,Manage all courses.
@@ -12,7 +12,7 @@ Roles
 B,Teacher
 Teachers are responsible for creating and managing educational content.
 
-Roles
+  Roles
 1,Create and upload courses.
 2,Add learning materials (PDFs, videos, notes).
 3,Prepare course learning plans.
@@ -20,7 +20,7 @@ Roles
 5,View enrolled students and quiz results.
 C, Student 
 Students use the platform to learn and evaluate their knowledge.
-Roles
+  Roles
 1,Register and log in.
 2,Browse available courses.
 3,Enroll in courses.
