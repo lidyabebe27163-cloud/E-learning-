@@ -1,21 +1,17 @@
 * {
     box-sizing: border-box;
 }
-
 body {
     font-family: Arial, sans-serif;
     margin: 20px;
     background-color: #f4f4f4;
 }
-
-
 .login-body {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 80vh;
 }
-
 .login-card {
     background-color: white;
     padding: 30px;
@@ -23,7 +19,6 @@ body {
     border-radius: 8px;
     width: 350px;
 }
-
 .form-group {
     margin-bottom: 15px;
 }
@@ -58,11 +53,11 @@ button, .btn-link {
 button:hover, .btn-link:hover {
     background-color: #2980b9;
 }
-
 .full-width-btn {
     width: 100%;
     font-size: 16px;
     margin-bottom: 10px;
+}
 #page {
     border: 2px solid #555;
     padding: 15px;
@@ -117,8 +112,6 @@ button:hover, .btn-link:hover {
     background-color: lightgrey;
     text-align: center;
 }
-
-/
 .card-box {
     background-color: white;
     border: 2px solid #555;
