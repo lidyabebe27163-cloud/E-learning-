@@ -2,65 +2,232 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Teacher Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - E-Learning</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <div id="page">
-        <div id="header">
-            <h2>Teacher Dashboard</h2>
-            <a href="login.html" class="btn-link">Logout</a>
-        </div>
-        <div id="nav">
-    <strong>Navigation:</strong>
-    <a href="#courses">Courses</a> |
-    <a href="#materials">Materials</a> |
-    <a href="#learning-plan">Learning Plan</a> |
-    <a href="#quizzes">Quizzes</a>
-        </div>
-<div class="card-box" id="courses">
-    <div class="card-box" id="materials">
-        <div class="card-box" id="learning-plan">
-            <div class="card-box" id="quizzes">
-        <div class="main-container">
-            <div id="content">
-                <h3>Course & Content Management</h3>
 
-            
-                <div class="grid-layout">
-                    <div class="card-box">
-                        <h4>Create Course</h4>
-                        <input type="text" placeholder="Course Name">
-                        <button style="margin-top: 10px;">Create</button>
-                    </div>
-                    <div class="card-box">
-                        <h4>Add Materials</h4>
-                        <input type="text" placeholder="PDF or Video Link">
-                        <button style="margin-top: 10px;">Upload</button>
-                    </div>
-                    <div class="card-box">
-                        <h4>Learning Plan</h4>
-                        <input type="text" placeholder="Lesson Title">
-                        <button style="margin-top: 10px;">Add Lesson</button>
-                    </div>
+
+<header class="dashboard-header">
+    <h2>E-Learn.</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+
+<div class="dashboard-container">
+
+
+    <aside class="sidebar">
+        <h3>Teacher Panel</h3>
+        <a href="#create-course">Create Course</a>
+        <a href="#materials">Learning Materials</a>
+        <a href="#plans">Learning Plans</a>
+        <a href="#quizzes">Quiz Management</a>
+        <a href="#results">Student Results</a>
+    </aside>
+
+
+    <main class="dashboard-content">
+
+
+        <section id="dashboard">
+            <h1>Welcome, Teacher!</h1>
+            <p>Manage your courses and support your students' learning.</p>
+
+
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>My Courses</h3>
+                    <p>4</p>
                 </div>
-                <div class="card-box">
-                    <h4>Create Quiz</h4>
-                    <input type="text" placeholder="Question" style="width: 100%;">
-                    <input type="text" placeholder="Option A" style="width: 49%; margin-top: 5px;">
-                    <input type="text" placeholder="Option B" style="width: 49%; margin-top: 5px;">
-                    <button style="margin-top: 10px;">Save Question</button>
+
+
+                <div class="card">
+                    <h3>Total Students</h3>
+                    <p>35</p>
+                </div>
+
+
+                <div class="card">
+                    <h3>Quizzes Created</h3>
+                    <p>6</p>
                 </div>
             </div>
+        </section>
 
-            <div id="sidebar">
-                <h3>Quick Stats</h3>
-                <p>My Students: 25</p>
-                <p>Active Quizzes: 1</p>
-            </div>
-        </div>
 
-        <div id="footer">E-Learning System © 2026</div>
-    </div>
+        <section id="create-course">
+            <h2>Create a New Course</h2>
+
+
+            <form>
+                <label for="course-title">Course Title:</label>
+                <input type="text" id="course-title"
+                       placeholder="Enter course title">
+
+
+                <label for="description">Course Description:</label>
+                <textarea id="description"
+                          placeholder="Describe your course"></textarea>
+
+
+                <label for="category">Course Category:</label>
+                <select id="category">
+                    <option>Programming</option>
+                    <option>Web Development</option>
+                    <option>Business Management</option>
+                </select>
+
+
+                <button type="submit">Create Course</button>
+            </form>
+        </section>
+
+
+        <section id="materials">
+            <h2>Upload Learning Materials</h2>
+
+
+            <form>
+                <label for="material-title">Material Title:</label>
+                <input type="text" id="material-title"
+                       placeholder="Enter material title">
+
+
+                <label for="material-type">Material Type:</label>
+                <select id="material-type">
+                    <option>PDF</option>
+                    <option>Notes</option>
+                    <option>Video Link</option>
+                </select>
+
+
+                <label for="material-file">Select Material:</label>
+                <input type="file" id="material-file">
+
+
+                <button type="submit">Upload Material</button>
+            </form>
+        </section>
+
+
+        <section id="plans">
+            <h2>Create Learning Plan</h2>
+
+
+            <form>
+                <label for="lesson-title">Lesson Title:</label>
+                <input type="text" id="lesson-title"
+                       placeholder="Enter lesson title">
+
+
+                <label for="lesson-description">Lesson Description:</label>
+                <textarea id="lesson-description"
+                          placeholder="Enter lesson details"></textarea>
+
+
+                <label for="lesson-week">Week:</label>
+                <input type="number" id="lesson-week"
+                       placeholder="Enter week number">
+
+
+                <button type="submit">Add Learning Plan</button>
+            </form>
+        </section>
+
+
+        <section id="quizzes">
+            <h2>Create Quiz</h2>
+
+
+            <form>
+                <label for="question">Quiz Question:</label>
+                <input type="text" id="question"
+                       placeholder="Enter your question">
+
+
+                <label for="option-a">Option A:</label>
+                <input type="text" id="option-a">
+
+
+                <label for="option-b">Option B:</label>
+                <input type="text" id="option-b">
+
+
+                <label for="option-c">Option C:</label>
+                <input type="text" id="option-c">
+
+
+                <label for="correct-answer">Correct Answer:</label>
+                <select id="correct-answer">
+                    <option>Option A</option>
+                    <option>Option B</option>
+                    <option>Option C</option>
+                </select>
+
+
+                <button type="submit">Add Quiz Question</button>
+            </form>
+        </section>
+
+
+        <section id="results">
+            <h2>Student Results</h2>
+
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Course</th>
+                        <th>Quiz Score</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+                    <tr>
+                        <td>Student One</td>
+                        <td>Web Development</td>
+                        <td>85%</td>
+                        <td>Passed</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>Student Two</td>
+                        <td>Programming</td>
+                        <td>70%</td>
+                        <td>Passed</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>Student Three</td>
+                        <td>Business Management</td>
+                        <td>45%</td>
+                        <td>Needs Improvement</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+    </main>
+</div>
+
+
+<footer>
+    <p>&copy; 2026 E-Learning Management System</p>
+</footer>
+
+
 </body>
 </html>
+
