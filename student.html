@@ -2,76 +2,160 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Student Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - E-Learning</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <div id="page">
-        <div id="header">
-            <h2> Student Dashboard</h2>
-            <a href="login.html" class="btn-link">Logout</a>
-        </div>
-    <div id="nav">
-    <strong>Navigation:</strong>
-    <a href="#enroll">Enroll</a>
-    <a href="#progress">Progress</a>
-    <a href="#quiz">Take Quiz</a>
+
+
+<header class="dashboard-header">
+    <h2>E-Learn.</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+
+<div class="dashboard-container">
+
+
+    <aside class="sidebar">
+        <h3>Student Panel</h3>
+        <a href="#courses">Browse Courses</a>
+        <a href="#my-courses">My Courses</a>
+        <a href="#materials">Learning Materials</a>
+        <a href="#plans">Learning Plans</a>
+        <a href="#quizzes">Take Quizzes</a>
+        <a href="#progress">My Progress</a>
+    </aside>
+
+
+    <main class="dashboard-content">
+
+
+        <section id="dashboard">
+            <h1>Welcome, Student!</h1>
+            <p>Continue learning and achieve your goals.</p>
+
+
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>Enrolled Courses</h3>
+                    <p>3</p>
+                </div>
+
+
+                <div class="card">
+                    <h3>Completed Lessons</h3>
+                    <p>8</p>
+                </div>
+
+
+                <div class="card">
+                    <h3>Quiz Results</h3>
+                    <p>85%</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="courses">
+            <h2>Browse Courses</h2>
+
+
+            <div class="course-card">
+                <h3>Web Development</h3>
+                <p>Learn HTML, CSS and JavaScript.</p>
+                <button>Enroll Now</button>
+            </div>
+
+
+            <div class="course-card">
+                <h3>Programming</h3>
+                <p>Learn programming concepts and problem solving.</p>
+                <button>Enroll Now</button>
+            </div>
+
+
+            <div class="course-card">
+                <h3>Business Management</h3>
+                <p>Understand business and management principles.</p>
+                <button>Enroll Now</button>
+            </div>
+        </section>
+
+
+        <section id="my-courses">
+            <h2>My Courses</h2>
+            <ul>
+                <li>Web Development - In Progress</li>
+                <li>Programming - In Progress</li>
+                <li>Business Management - Completed</li>
+            </ul>
+        </section>
+
+
+        <section id="materials">
+            <h2>Learning Materials</h2>
+            <ul>
+                <li>HTML Introduction - PDF</li>
+                <li>CSS Basics - Notes</li>
+                <li>JavaScript Introduction - Video</li>
+            </ul>
+        </section>
+
+
+        <section id="plans">
+            <h2>My Learning Plans</h2>
+            <ul>
+                <li>Week 1: Introduction to HTML</li>
+                <li>Week 2: CSS Fundamentals</li>
+                <li>Week 3: JavaScript Basics</li>
+            </ul>
+        </section>
+
+
+        <section id="quizzes">
+            <h2>Take Quizzes</h2>
+
+
+            <div class="quiz-card">
+                <h3>HTML Basics Quiz</h3>
+                <p>Test your knowledge of HTML.</p>
+                <p>Questions: 5</p>
+                <button>Start Quiz</button>
+            </div>
+        </section>
+
+
+        <section id="progress">
+            <h2>My Learning Progress</h2>
+
+
+            <p>Web Development</p>
+            <progress value="70" max="100"></progress>
+
+
+            <p>Programming</p>
+            <progress value="50" max="100"></progress>
+
+
+            <p>Business Management</p>
+            <progress value="100" max="100"></progress>
+        </section>
+
+
+    </main>
 </div>
-<section id="enroll">
-    <h2>Enroll in Courses</h2>
-    <!-- Your enrollment content -->
-</section>
-
-<section id="progress">
-    <h2>My Progress</h2>
-    <!-- Your progress content -->
-</section>
-
-<section id="quiz">
-    <h2>Take Quiz</h2>
-    <!-- Your quiz content -->
-</section>
 
 
-        <div class="main-container">
-            <div id="content">
-                <h3>My Learning</h3>
-                
-                <div class="grid-layout">
-                    <!-- 5. Course Enrollment -->
-                    <div class="card-box">
-                        <h4>Available Courses</h4>
-                        <p>HTML Basics <button>Enroll</button></p>
-                        <p>CSS Layouts <button>Enroll</button></p>
-                    </div>
+<footer>
+    <p>&copy; 2026 E-Learning Management System</p>
+</footer>
 
-                    <!-- 9. Progress Tracking -->
-                    <div class="card-box">
-                        <h4>Progress</h4>
-                        <p>Completed: 50%</p>
-                        <div style="border: 1px solid #555; height: 20px; width: 100%;">
-                            <div style="background: lightgreen; height: 100%; width: 50%;"></div>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- 8. Quiz Assessment -->
-                <div class="card-box">
-                    <h4>Take Quiz</h4>
-                    <p><strong>Q1: What does HTML stand for?</strong></p>
-                    <input type="radio" name="q1"> Hyper Text Markup Language <br>
-                    <input type="radio" name="q1"> Home Tool Markup Language <br>
-                    <button style="margin-top: 10px;">Submit Answer</button>
-                </div>
-            </div>
-
-            <div id="sidebar">
-                <h3>Announcements</h3>
-                <p>Welcome back! Don't forget to complete your quiz.</p>
-            </div>
-        </div>
-
-        <div id="footer">E-Learning System © 2026</div>
-    </div>
 </body>
 </html>
