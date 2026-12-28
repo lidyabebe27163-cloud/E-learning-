@@ -95,3 +95,65 @@ if (window.location.pathname.endsWith("teacher.html")) {
         });
     }
 }
+
+if (window.location.pathname.endsWith("student.html")) {
+
+    const courses = JSON.parse(localStorage.getItem("courses")  "[]");
+    const materials = JSON.parse(localStorage.getItem("materials")  "[]");
+    const plans = JSON.parse(localStorage.getItem("plans")  "[]");
+    const quizzes = JSON.parse(localStorage.getItem("quizzes")  "[]");
+
+    const courseSection = document.querySelector("#browse-courses");
+
+    if (courseSection) {
+        courses.forEach(function(course) {
+            const item = document.createElement("div");
+
+            item.className = "course-card";
+            item.innerHTML = `
+                <h3>${course.title}</h3>
+                <p>${course.description}</p>
+                <p>${course.category}</p>
+            `;
+
+            courseSection.appendChild(item);
+        });
+    }
+
+    const materialSection = document.querySelector("#materials");
+
+    if (materialSection) {
+        materials.forEach(function(material) {
+            const item = document.createElement("p");
+            item.textContent = material.title + " - " + material.type;
+            materialSection.appendChild(item);
+        });
+    }
+
+    const planSection = document.querySelector("#plans");
+
+    if (planSection) {
+        plans.forEach(function(plan) {
+            const item = document.createElement("p");
+            item.textContent = "Week " + plan.week + ": " + plan.title;
+            planSection.appendChild(item);
+        });
+    }
+
+    const quizSection = document.querySelector("#quizzes");
+
+    if (quizSection) {
+        quizzes.forEach(function(quiz) {
+            const item = document.createElement("div");
+
+            item.innerHTML = `
+                <h3>${quiz.question}</h3>
+                <p>A. ${quiz.optionA}</p>
+                <p>B. ${quiz.optionB}</p>
+                <p>C. ${quiz.optionC}</p>
+            `;
+
+            quizSection.appendChild(item);
+        });
+    }
+}
