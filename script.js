@@ -995,3 +995,17 @@ var description = prompt("Enter the updated description:", item.description  "")
                 fileInput.click();
             }
         }
+document.querySelectorAll('a[href="index.html"]').forEach(function(link) {
+    link.href = "homepage.html";
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+    link.addEventListener("click", function(event) {
+        const target = document.querySelector(link.getAttribute("href"));
+
+        if (target) {
+            event.preventDefault();
+            target.scrollIntoView({ behavior: "smooth" });
+        }
+    });
+});
