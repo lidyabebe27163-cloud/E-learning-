@@ -580,7 +580,418 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         logActivity("Admin deleted " + (item.title || "submission") + ".");
+        
         refreshAdmin();
         alert("Submission deleted.");
     }
-        
+        function renderMonitor() {
+        if (requiredRole !== "admin") return;
+
+        var content = document.querySelector(".admin-content");
+        if (!content) return;
+
+        var section = document.getElementById("monitor");
+
+        if (!section) {
+            section = createElement("section", undefined, "dashboard-section");
+            section.id = "monitor";
+            content.appendChild(section);
+        }
+
+        section.innerHTML = "";
+        section.appendChild(createElement("h2", "Website Monitoring"));
+        section.appendChild(createElement("p", "Recent activity on the platform."));
+
+        var activity = getData(KEYS.activity).slice().reverse();
+
+        if (activity.length === 0) {
+            section.appendChild(createElement("p", "No activity recorded yet."));
+            return;
+        }
+
+        var wrapper = createElement("div", undefined, "table-wrapper");
+        var table = document.createElement("table");
+
+        var head = document.createElement("tr");
+        ["Time", "Activity"].forEach(function (heading) {
+            head.appendChild(createElement("th", heading));
+        });
+        table.appendChild(head);
+
+        activity.slice(0, 30).forEach(function (entry) {
+            var row = document.createElement("tr");
+            row.appendChild(createElement("td", new Date(entry.time).toLocaleString()));
+            row.appendChild(createElement("td", entry.message));
+            table.appendChild(row);
+        });
+
+        wrapper.appendChild(table);
+        section.appendChild(wrapper);
+    }
+
+    function refreshAdmin() {
+        renderUsers();
+        updateAdminStats();
+        renderApprovals();
+        renderMonitor();
+    }
+
+    if (requiredRole === "admin") {
+        setupAdminButtons();
+        refreshAdmin();
+    }
+
+    function teacherCanUseForms() {
+        return requiredRole === "teacher" && session;
+    }
+
+    function setupTeacherForms() {
+        var courseForm = document.querySelector("#create-course form");
+        var materialForm = document.querySelector("#materials form");
+        var planForm = document.querySelector("#plans form");
+        var quizForm = document.querySelector("#quizzes form");
+
+        if (courseForm) {
+            courseForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                var title = document.getElementById("course-title").value.trim();
+                var description = document.getElementById("description").value.trim();
+                var category = document.getElementById("category").value;
+
+                if (!title  !description  !category) {
+                    alert("Please complete all course fields.");
+                    return;
+                }
+
+                var courses = getData(KEYS.courses);
+
+                courses.push({
+                    id: makeId(),
+                    title: title,
+                    description: description,
+                    category: category,
+                    teacherId: session.id,
+                    teacherName: session.name,
+                    status: "Pending"
+                });
+
+                saveData(KEYS.courses, courses);
+                courseForm.reset();
+                renderTeacherSubmissions();
+                logActivity("Teacher " + session.name + " submitted course: " + title + ".");
+                alert("Course submitted. Waiting for admin approval.");
+            });
+        }
+
+        if (materialForm) {
+            materialForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                var title = document.getElementById("material-title").value.trim();
+                var type = document.getElementById("material-type").value;
+                var fileInput = document.getElementById("material-file");
+                var file = fileInput.files[0];
+
+                if (!title  !type  !file) {
+                    alert("Please complete all material fields and select a file.");
+                    return;
+                }
+
+if (file.size > 1500000) {
+                    alert("Please select a file smaller than 1.5 MB.");
+                    return;
+                }
+
+                var reader = new FileReader();
+
+                reader.onload = function () {
+                    var materials = getData(KEYS.materials);
+
+                    materials.push({
+                        id: makeId(),
+                        title: title,
+                        type: type,
+                        fileName: file.name,
+                        fileData: reader.result,
+                        teacherId: session.id,
+                        teacherName: session.name,
+                        status: "Pending"
+                    });
+
+                    saveData(KEYS.materials, materials);
+                    materialForm.reset();
+                    renderTeacherSubmissions();
+                    logActivity("Teacher " + session.name + " submitted material: " + title + ".");
+                    alert("Material submitted. Waiting for admin approval.");
+                };
+
+                reader.readAsDataURL(file);
+            });
+        }
+
+        if (planForm) {
+            planForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                var title = document.getElementById("lesson-title").value.trim();
+                var description = document.getElementById("lesson-description").value.trim();
+                var week = document.getElementById("lesson-week").value.trim();
+
+                if (!title  !description  !week) {
+                    alert("Please complete all learning plan fields.");
+                    return;
+                }
+
+                if (!/^\d+$/.test(week)  Number(week) <= 0) {
+                    alert("Week must be a positive number.");
+                    return;
+                }
+
+                var plans = getData(KEYS.plans);
+
+                plans.push({
+                    id: makeId(),
+                    title: title,
+                    description: description,
+                    week: week,
+                    teacherId: session.id,
+                    teacherName: session.name,
+                    status: "Pending"
+                });
+
+                saveData(KEYS.plans, plans);
+                planForm.reset();
+                renderTeacherSubmissions();
+                logActivity("Teacher " + session.name + " submitted learning plan: " + title + ".");
+                alert("Learning plan submitted. Waiting for admin approval.");
+            });
+        }
+
+        if (quizForm) {
+            quizForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                var question = document.getElementById("question").value.trim();
+                var optionA = document.getElementById("option-a").value.trim();
+                var optionB = document.getElementById("option-b").value.trim();
+                var optionC = document.getElementById("option-c").value.trim();
+                var answerChoice = document.getElementById("correct-answer").value;
+
+                if (!question  !optionA  !optionB  !optionC) {
+                    alert("Please complete all quiz fields.");
+                    return;
+                }
+
+var options = [optionA, optionB, optionC];
+                var answerMap = {
+                    "Option A": optionA,
+                    "Option B": optionB,
+                    "Option C": optionC
+                };
+                var answerText = answerMap[answerChoice]  optionA;
+
+                var quizzes = getData(KEYS.quizzes);
+
+                quizzes.push({
+                    id: makeId(),
+                    question: question,
+                    options: options,
+                    answer: answerText,
+                    teacherId: session.id,
+                    teacherName: session.name
+                });
+
+                saveData(KEYS.quizzes, quizzes);
+                quizForm.reset();
+                renderTeacherSubmissions();
+                logActivity("Teacher " + session.name + " added quiz question: " + question + ".");
+                alert("Quiz question added.");
+            });
+        }
+    }
+
+    function renderTeacherSubmissions() {
+        if (!teacherCanUseForms()) return;
+
+        var area = document.getElementById("teacher-submissions");
+
+        if (!area) {
+            area = createElement("section");
+            area.id = "teacher-submissions";
+            var main = document.querySelector("main")  document.body;
+            main.appendChild(area);
+        }
+
+        area.innerHTML = "";
+        area.appendChild(createElement("h2", "My Submissions"));
+
+        var groups = [
+            { key: KEYS.courses, label: "My Courses" },
+            { key: KEYS.materials, label: "My Materials" },
+            { key: KEYS.plans, label: "My Learning Plans" },
+            { key: KEYS.quizzes, label: "My Quizzes" }
+        ];
+
+        groups.forEach(function (group) {
+            area.appendChild(createElement("h3", group.label));
+
+            var items = getData(group.key).filter(function (item) {
+                return item.teacherId === session.id;
+            });
+
+            if (items.length === 0) {
+                area.appendChild(createElement("p", "No submissions yet."));
+                return;
+            }
+
+            items.forEach(function (item) {
+                var row = document.createElement("div");
+                row.style.margin = "8px 0";
+
+                var label = item.title  item.question  "Untitled";
+
+                if (group.key === KEYS.materials) {
+                    label += " (" + (item.type  "Material") + ")";
+                }
+
+                if (group.key === KEYS.plans) {
+                    label += " - Week " + (item.week  "?");
+                }
+
+                if (group.key === KEYS.quizzes) {
+                    label += " (Quiz)";
+                }
+
+                var statusText = item.status ? " - " + item.status : "";
+
+                row.appendChild(createElement("span", label + statusText + " "));
+
+                var editBtn = createElement("button", "Edit", "small-btn");
+                var deleteBtn = createElement("button", "Delete", "small-btn danger-btn");
+
+                styleSmall(editBtn);
+                styleSmall(deleteBtn);
+
+                editBtn.addEventListener("click", function () {
+                    editSubmission(group.key, item.id);
+                });
+
+                deleteBtn.addEventListener("click", function () {
+                    deleteSubmission(group.key, item.id);
+                });
+
+                row.appendChild(editBtn);
+                row.appendChild(deleteBtn);
+                area.appendChild(row);
+            });
+        });
+    }
+
+    function editSubmission(key, id) {
+        var items = getData(key);
+        var item = items.find(function (entry) {
+            return entry.id === id && entry.teacherId === session.id;
+        });
+
+        if (!item) {
+            alert("Submission not found.");
+            return;
+        }
+
+        if (key === KEYS.courses) {
+            var title = prompt("Enter the updated course title:", item.title);
+            if (title === null) return;
+            if (!title.trim()) {
+                alert("Title cannot be empty.");
+                return;
+            }
+
+var description = prompt("Enter the updated description:", item.description  "");
+            if (description === null) return;
+            if (!description.trim()) {
+                alert("Description cannot be empty.");
+                return;
+            }
+
+            var category = prompt("Enter the updated category:", item.category  "");
+            if (category === null) return;
+            if (!category.trim()) {
+                alert("Category cannot be empty.");
+                return;
+            }
+
+            item.title = title.trim();
+            item.description = description.trim();
+            item.category = category.trim();
+            item.status = "Pending";
+
+            saveData(key, items);
+            renderTeacherSubmissions();
+            logActivity("Teacher " + session.name + " updated course: " + item.title + ".");
+            alert("Course updated and sent for approval again.");
+        }
+
+        if (key === KEYS.materials) {
+            var mTitle = prompt("Enter the updated material title:", item.title);
+            if (mTitle === null) return;
+            if (!mTitle.trim()) {
+                alert("Title cannot be empty.");
+                return;
+            }
+
+            var mType = prompt("Enter the material type (PDF, Notes, Video Link):", item.type || "PDF");
+            if (mType === null) return;
+            if (!mType.trim()) {
+                alert("Type cannot be empty.");
+                return;
+            }
+
+            item.title = mTitle.trim();
+            item.type = mType.trim();
+            item.status = "Pending";
+
+            saveData(key, items);
+            renderTeacherSubmissions();
+            logActivity("Teacher " + session.name + " updated material: " + item.title + ".");
+            alert("Material details updated and sent for approval.");
+
+            if (confirm("Do you want to replace the attached file?")) {
+                var fileInput = document.createElement("input");
+                fileInput.type = "file";
+
+                fileInput.onchange = function () {
+                    var file = fileInput.files[0];
+                    if (!file) return;
+
+                    if (file.size > 1500000) {
+                        alert("Please select a file smaller than 1.5 MB.");
+                        return;
+                    }
+
+                    var reader = new FileReader();
+
+                    reader.onload = function () {
+                        var latest = getData(key);
+                        var target = latest.find(function (entry) {
+                            return entry.id === item.id && entry.teacherId === session.id;
+                        });
+
+                        if (!target) return;
+
+                        target.fileName = file.name;
+                        target.fileData = reader.result;
+                        target.status = "Pending";
+
+                        saveData(key, latest);
+                        renderTeacherSubmissions();
+                        logActivity("Teacher " + session.name + " replaced file for material: " + target.title + ".");
+                        alert("New file attached. Material sent for approval.");
+                    };
+
+                    reader.readAsDataURL(file);
+                };
+
+                fileInput.click();
+            }
+        }
