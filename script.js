@@ -1380,3 +1380,123 @@ if (material.fileData) {
                 var label = document.createElement("label");
                 label.style.display = "block";
                 label.style.margin = "6px 0";
+var radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = "quiz-" + quiz.id;
+                radio.value = option;
+
+                label.appendChild(radio);
+                label.appendChild(document.createTextNode(" " + option));
+                card.appendChild(label);
+            });
+
+            var submit = createElement("button", "Check Answer");
+            submit.style.width = "auto";
+
+            submit.addEventListener("click", function () {
+                var selected = card.querySelector(
+                    'input[name="quiz-' + quiz.id + '"]:checked'
+                );
+
+                if (!selected) {
+                    alert("Please select an answer.");
+                    return;
+                }
+
+                var correct = selected.value.trim().toLowerCase() ===
+                    String(quiz.answer  "").trim().toLowerCase();
+
+                var results = getData(KEYS.results);
+
+                results.push({
+                    id: makeId(),
+                    studentId: session.id,
+                    studentName: session.name,
+                    quizId: quiz.id,
+                    question: quiz.question,
+                    selected: selected.value,
+                    correct: correct,
+                    timestamp: Date.now()
+                });
+
+                saveData(KEYS.results, results);
+                logActivity("Student " + session.name + " answered quiz '" + quiz.question + "' " +
+                    (correct ? "correctly" : "incorrectly") + ".");
+
+                alert(correct ? "Correct answer!" : "Incorrect. Try again.");
+                updateStudentStats();
+            });
+
+            card.appendChild(submit);
+            section.appendChild(card);
+        });
+    }
+
+    function renderMyCourses() {
+        var section = document.getElementById("my-courses");
+        if (!section) return;
+
+        var list = section.querySelector("ul");
+        if (!list) {
+            list = document.createElement("ul");
+            section.appendChild(list);
+        }
+
+        list.innerHTML = "";
+
+        var enrollments = getData(KEYS.enrollments).filter(function (enrollment) {
+            return enrollment.studentId === session.id;
+        });
+
+        if (enrollments.length === 0) {
+            list.appendChild(createElement("li", "You have not enrolled in any course yet."));
+            return;
+        }
+
+        enrollments.forEach(function (enrollment) {
+            list.appendChild(createElement("li", enrollment.courseTitle + " - In Progress"));
+        });
+    }
+
+    function updateStudentStats() {
+        if (requiredRole !== "student"  !session) return;
+
+        var cards = document.querySelectorAll("#dashboard .card");
+        if (!cards.length) return;
+
+        var enrollments = getData(KEYS.enrollments).filter(function (enrollment) {
+            return enrollment.studentId === session.id;
+        });
+
+        var completions = getData(KEYS.completions).filter(function (completion) {
+            return completion.studentId === session.id;
+        });
+
+        var results = getData(KEYS.results).filter(function (result) {
+            return result.studentId === session.id;
+        });
+
+        var total = results.length;
+        var correct = results.filter(function (result) {
+            return result.correct;
+        }).length;
+        var percent = total ? Math.round((correct / total) * 100) : 0;
+
+        cards.forEach(function (card) {
+            var title = card.querySelector("h3").textContent.trim().toLowerCase();
+            var value = card.querySelector("p");
+
+            if (title.includes("enrolled")) {
+                value.textContent = enrollments.length;
+            } else if (title.includes("completed")) {
+                value.textContent = completions.length;
+            } else if (title.includes("quiz")) {
+                value.textContent = percent + "%";
+            }
+        });
+    }
+
+    if (requiredRole === "student") {
+        renderStudentContent();
+    }
+});
