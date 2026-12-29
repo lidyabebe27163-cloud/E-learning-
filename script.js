@@ -89,3 +89,115 @@ document.addEventListener("DOMContentLoaded", function () {
         if (className) element.className = className;
         return element;
     }
+    actionCell.appendChild(editBtn);
+            actionCell.appendChild(toggleBtn);
+            actionCell.appendChild(deleteBtn);
+
+            row.appendChild(actionCell);
+            table.appendChild(row);
+        });
+    }
+
+    function addUser() {
+        var name = prompt("Enter user's full name:");
+        if (name === null) return;
+        if (!name.trim()) {
+            alert("Name cannot be empty.");
+            return;
+        }
+
+        var email = prompt("Enter user's email (for example: name@gmail.com):");
+        if (email === null) return;
+
+        var emailTrim = email.trim().toLowerCase();
+
+        if (!isValidEmail(emailTrim)) {
+            alert("Please enter a valid email address.");
+            return;
+        }
+
+        var password = prompt("Create a password (at least 6 characters):");
+        if (password === null) return;
+
+        if (password.length < 6) {
+            alert("Password must be at least 6 characters.");
+            return;
+        }
+
+        var roleInputPrompt = prompt("Enter role: student, teacher, or admin:");
+        if (roleInputPrompt === null) return;
+
+        var role = roleInputPrompt.trim().toLowerCase();
+
+        if (!["student", "teacher", "admin"].includes(role)) {
+            alert("Please enter student, teacher, or admin.");
+            return;
+        }
+
+        var users = getData(KEYS.users);
+
+        if (users.some(function (user) {
+            return (user.email  "").toLowerCase() === emailTrim;
+        })) {
+            alert("This email is already registered.");
+            return;
+        }
+
+        users.push({
+            id: makeId(),
+            name: name.trim(),
+            email: emailTrim,
+            password: password,
+            role: role,
+            status: "Active"
+        });
+
+        saveData(KEYS.users, users);
+        logActivity("Admin added user: " + emailTrim + " (" + role + ").");
+        refreshAdmin();
+        alert("User added successfully.");
+    }
+
+    function editUser(targetUser) {
+        var users = getData(KEYS.users);
+        var user = targetUser;
+
+        if (!user) {
+            var email = prompt("Enter the email of the user you want to edit:");
+            if (!email) return;
+
+            user = users.find(function (item) {
+                return (item.email  "").toLowerCase() === email.trim().toLowerCase();
+            });
+
+            if (!user) {
+                alert("User not found.");
+                return;
+            }
+        } else {
+            user = users.find(function (item) {
+                return item.id === targetUser.id;
+            });
+
+            if (!user) {
+                alert("User not found.");
+                return;
+            }
+        }
+
+        var name = prompt("Enter new name:", user.name);
+        if (name === null) return;
+        if (!name.trim()) {
+            alert("Name cannot be empty.");
+            return;
+        }
+
+        var newEmail = prompt("Enter new email:", user.email);
+        if (newEmail === null) return;
+
+        var emailTrim = newEmail.trim().toLowerCase();
+
+        if (!isValidEmail(emailTrim)) {
+            alert("Please enter a valid email address.");
+            return;
+        }
