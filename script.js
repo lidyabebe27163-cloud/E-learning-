@@ -1009,3 +1009,177 @@ document.querySelectorAll('a[href^="#"]').forEach(function(link) {
         }
     });
 });
+if (key === KEYS.plans) {
+            var pTitle = prompt("Enter the updated lesson title:", item.title);
+            if (pTitle === null) return;
+            if (!pTitle.trim()) {
+                alert("Title cannot be empty.");
+                return;
+            }
+
+            var pDescription = prompt("Enter the updated lesson description:", item.description  "");
+            if (pDescription === null) return;
+            if (!pDescription.trim()) {
+                alert("Description cannot be empty.");
+                return;
+            }
+
+            var pWeek = prompt("Enter the updated week number:", item.week  "");
+            if (pWeek === null) return;
+
+            if (!/^\d+$/.test(pWeek.trim())  Number(pWeek) <= 0) {
+                alert("Week must be a positive number.");
+                return;
+            }
+
+            item.title = pTitle.trim();
+            item.description = pDescription.trim();
+            item.week = pWeek.trim();
+            item.status = "Pending";
+
+            saveData(key, items);
+            renderTeacherSubmissions();
+            logActivity("Teacher " + session.name + " updated learning plan: " + item.title + ".");
+            alert("Learning plan updated and sent for approval again.");
+        }
+
+        if (key === KEYS.quizzes) {
+            var question = prompt("Enter the updated quiz question:", item.question);
+            if (question === null) return;
+            if (!question.trim()) {
+                alert("Question cannot be empty.");
+                return;
+            }
+
+            var opts = Array.isArray(item.options) ? item.options : [];
+
+            var optionA = prompt("Option A:", opts[0]  "");
+            if (optionA === null) return;
+            if (!optionA.trim()) {
+                alert("Option A cannot be empty.");
+                return;
+            }
+
+            var optionB = prompt("Option B:", opts[1]  "");
+            if (optionB === null) return;
+            if (!optionB.trim()) {
+                alert("Option B cannot be empty.");
+                return;
+            }
+
+            var optionC = prompt("Option C:", opts[2]  "");
+            if (optionC === null) return;
+            if (!optionC.trim()) {
+                alert("Option C cannot be empty.");
+                return;
+            }
+var answer = prompt("Enter the correct answer (must match one of the options):", item.answer  optionA);
+            if (answer === null) return;
+
+            var optionsList = [optionA.trim(), optionB.trim(), optionC.trim()];
+            var match = optionsList.find(function (option) {
+                return option.toLowerCase() === answer.trim().toLowerCase();
+            });
+
+            if (!match) {
+                alert("The correct answer must match one of the options exactly.");
+                return;
+            }
+
+            item.question = question.trim();
+            item.options = optionsList;
+            item.answer = match;
+
+            saveData(key, items);
+            renderTeacherSubmissions();
+            logActivity("Teacher " + session.name + " updated quiz: " + item.question + ".");
+            alert("Quiz updated.");
+        }
+    }
+
+    function deleteSubmission(key, id) {
+        var items = getData(key);
+        var item = items.find(function (entry) {
+            return entry.id === id && entry.teacherId === session.id;
+        });
+
+        if (!item) {
+            alert("Submission not found.");
+            return;
+        }
+
+        if (!confirm("Delete this submission?")) return;
+
+        saveData(key, items.filter(function (entry) {
+            return entry.id !== id;
+        }));
+
+        if (key === KEYS.courses) {
+            saveData(KEYS.enrollments, getData(KEYS.enrollments).filter(function (entry) {
+                return entry.courseId !== id;
+            }));
+        }
+
+        if (key === KEYS.plans) {
+            saveData(KEYS.completions, getData(KEYS.completions).filter(function (entry) {
+                return entry.planId !== id;
+            }));
+        }
+
+        if (key === KEYS.quizzes) {
+            saveData(KEYS.results, getData(KEYS.results).filter(function (entry) {
+                return entry.quizId !== id;
+            }));
+        }
+
+        renderTeacherSubmissions();
+        logActivity("Teacher " + session.name + " deleted submission: " + (item.title  item.question  "item") + ".");
+        alert("Submission deleted.");
+    }
+
+    function renderTeacherResults() {
+        if (requiredRole !== "teacher"  !session) return;
+
+        var section = document.getElementById("results");
+        if (!section) return;
+
+        var table = section.querySelector("table");
+        if (!table) return;
+
+        var headerCells = table.querySelectorAll("thead th");
+        if (headerCells.length === 4) {
+            headerCells[0].textContent = "Student Name";
+            headerCells[1].textContent = "Quiz";
+            headerCells[2].textContent = "Score";
+            headerCells[3].textContent = "Status";
+        }
+
+        var tbody = table.querySelector("tbody");
+        if (!tbody) {
+            tbody = document.createElement("tbody");
+            table.appendChild(tbody);
+        }
+
+        tbody.innerHTML = "";
+
+        var quizzes = getData(KEYS.quizzes).filter(function (quiz) {
+            return quiz.teacherId === session.id;
+        });
+
+        var quizIds = new Set(quizzes.map(function (quiz) {
+            return quiz.id;
+        }));
+
+        var quizMap = {};
+        quizzes.forEach(function (quiz) {
+            quizMap[quiz.id] = quiz;
+        });
+
+        var results = getData(KEYS.results).filter(function (result) {
+            return quizIds.has(result.quizId);
+        });
+
+        var groups = {};
+
+        results.forEach(function (result) {
+            var key = result.studentId + "|" + result.quizId;
