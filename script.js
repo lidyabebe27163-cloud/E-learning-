@@ -1183,3 +1183,88 @@ var answer = prompt("Enter the correct answer (must match one of the options):",
 
         results.forEach(function (result) {
             var key = result.studentId + "|" + result.quizId;
+if (!groups[key]) {
+                groups[key] = {
+                    studentName: result.studentName  "Student",
+                    quizId: result.quizId,
+                    correct: 0,
+                    total: 0
+                };
+            }
+
+            groups[key].total += 1;
+            if (result.correct) groups[key].correct += 1;
+        });
+
+        var rows = Object.values(groups);
+
+        if (rows.length === 0) {
+            var emptyRow = document.createElement("tr");
+            var emptyCell = createElement("td", "No quiz results yet.");
+            emptyCell.colSpan = 4;
+            emptyRow.appendChild(emptyCell);
+            tbody.appendChild(emptyRow);
+            return;
+        }
+
+        rows.forEach(function (group) {
+            var percent = Math.round((group.correct / group.total) * 100);
+            var quiz = quizMap[group.quizId];
+
+            var row = document.createElement("tr");
+            row.appendChild(createElement("td", group.studentName));
+            row.appendChild(createElement("td", quiz ? quiz.question : "Quiz"));
+            row.appendChild(createElement("td", percent + "%"));
+            row.appendChild(createElement("td", percent >= 50 ? "Passed" : "Needs Improvement"));
+            tbody.appendChild(row);
+        });
+    }
+
+    function updateTeacherStats() {
+        if (requiredRole !== "teacher"  !session) return;
+
+        var cards = document.querySelectorAll("#dashboard .card");
+        if (!cards.length) return;
+
+        var courses = getData(KEYS.courses).filter(function (course) {
+            return course.teacherId === session.id;
+        });
+
+        var quizzes = getData(KEYS.quizzes).filter(function (quiz) {
+            return quiz.teacherId === session.id;
+        });
+
+        var approvedCourseIds = new Set(courses.filter(function (course) {
+            return course.status === "Approved";
+        }).map(function (course) {
+            return course.id;
+        }));
+
+        var enrollments = getData(KEYS.enrollments).filter(function (enrollment) {
+            return approvedCourseIds.has(enrollment.courseId);
+        });
+
+        var studentIds = new Set(enrollments.map(function (enrollment) {
+            return enrollment.studentId;
+        }));
+
+        cards.forEach(function (card) {
+            var title = card.querySelector("h3").textContent.trim().toLowerCase();
+            var value = card.querySelector("p");
+
+            if (title.includes("course")) {
+                value.textContent = courses.length;
+            } else if (title.includes("student")) {
+                value.textContent = studentIds.size;
+            } else if (title.includes("quiz")) {
+                value.textContent = quizzes.length;
+            }
+        });
+    }
+
+    if (teacherCanUseForms()) {
+        setupTeacherForms();
+        renderTeacherSubmissions();
+        renderTeacherResults();
+        updateTeacherStats();
+    }
