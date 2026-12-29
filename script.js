@@ -1268,3 +1268,115 @@ if (!groups[key]) {
         renderTeacherResults();
         updateTeacherStats();
     }
+if (material.fileData) {
+                var link = createElement("a", "Download " + (material.fileName  "file"));
+                link.href = material.fileData;
+                link.download = material.fileName  "material";
+                item.appendChild(link);
+            } else if (material.fileName) {
+                item.appendChild(document.createTextNode("- " + material.fileName));
+            }
+
+            list.appendChild(item);
+        });
+    }
+
+    function renderStudentPlans() {
+        var section = document.getElementById("plans");
+        if (!section) return;
+
+        var list = section.querySelector("ul");
+        if (!list) {
+            list = document.createElement("ul");
+            section.appendChild(list);
+        }
+
+        list.innerHTML = "";
+
+        var plans = getData(KEYS.plans).filter(function (plan) {
+            return plan.status === "Approved";
+        });
+
+        if (plans.length === 0) {
+            list.appendChild(createElement("li", "No approved learning plans are available yet."));
+            return;
+        }
+
+        var completions = getData(KEYS.completions);
+
+        plans.forEach(function (plan) {
+            var item = document.createElement("li");
+            var done = completions.some(function (completion) {
+                return completion.studentId === session.id &&
+                    completion.planId === plan.id;
+            });
+
+            item.appendChild(document.createTextNode(
+                plan.title + " - Week " + (plan.week  "?") + ": " + (plan.description  "") + " "
+            ));
+
+            var button = createElement("button", done ? "Completed" : "Mark Completed");
+            button.style.width = "auto";
+            button.style.padding = "5px 10px";
+            button.style.fontSize = "13px";
+
+            button.addEventListener("click", function () {
+                togglePlanCompletion(plan, done);
+            });
+
+            item.appendChild(button);
+            list.appendChild(item);
+        });
+    }
+
+    function togglePlanCompletion(plan, done) {
+        var completions = getData(KEYS.completions);
+
+        if (done) {
+            saveData(KEYS.completions, completions.filter(function (completion) {
+                return !(completion.studentId === session.id &&
+                    completion.planId === plan.id);
+            }));
+            logActivity("Student " + session.name + " marked learning plan '" + plan.title + "' as not completed.");
+        } else {
+            completions.push({
+                id: makeId(),
+                studentId: session.id,
+                studentName: session.name,
+                planId: plan.id,
+                planTitle: plan.title,
+                completedAt: Date.now()
+            });
+            saveData(KEYS.completions, completions);
+            logActivity("Student " + session.name + " completed learning plan '" + plan.title + "'.");
+        }
+
+        renderStudentPlans();
+        updateStudentStats();
+    }
+
+    function renderStudentQuizzes() {
+        var section = document.getElementById("quizzes");
+        if (!section) return;
+
+        section.querySelectorAll(".quiz-card, .dynamic-quiz, .no-quiz-msg").forEach(function (element) {
+            element.remove();
+        });
+
+        var quizzes = getData(KEYS.quizzes);
+
+        if (quizzes.length === 0) {
+            section.appendChild(createElement("p", "No quizzes are available yet.", "no-quiz-msg"));
+            return;
+        }
+
+        quizzes.forEach(function (quiz) {
+            var card = createElement("div", undefined, "dynamic-quiz quiz-card");
+            card.appendChild(createElement("h3", quiz.question));
+
+            var options = Array.isArray(quiz.options) ? quiz.options : [];
+
+            options.forEach(function (option) {
+                var label = document.createElement("label");
+                label.style.display = "block";
+                label.style.margin = "6px 0";
